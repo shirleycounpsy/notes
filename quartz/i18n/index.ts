@@ -68,6 +68,8 @@ export const TRANSLATIONS = {
   "ko-KR": ko,
   "zh-CN": zh,
   "zh-TW": zhTw,
+  "zh-HK": zhTw,
+  "zh-Hant": zhTw,
   "vi-VN": vi,
   "pt-BR": pt,
   "hu-HU": hu,

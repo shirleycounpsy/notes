@@ -4,7 +4,7 @@ import { classNames } from "../util/lang"
 const PageTitle: QuartzComponent = ({ displayClass }: QuartzComponentProps) => {
   return (
     <div class={classNames(displayClass, "page-title")}>
-      <a href="https://shirleycounpsy.github.io">
+      <a href="https://shirleycounpsy.com/">
         <span class="page-title-main">
           <span class="title-base">明心</span><span class="title-accent">櫞</span>
         </span>

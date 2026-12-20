@@ -1,5 +1,4 @@
-import { Root as HTMLRoot } from "hast"
-import { toString } from "hast-util-to-string"
+import { Element, Root as HTMLRoot } from "hast"
 import { QuartzTransformerPlugin } from "../types"
 import { escapeHTML } from "../../util/escape"
 
@@ -20,6 +19,24 @@ const urlRegex = new RegExp(
   "g",
 )
 
+function textFromHast(node: HTMLRoot | Element): string {
+  if (node.type === "element" && (node.tagName === "script" || node.tagName === "style")) {
+    return ""
+  }
+
+  return node.children
+    .map((child) => {
+      if (child.type === "text") {
+        return child.value
+      }
+      if (child.type === "element") {
+        return textFromHast(child)
+      }
+      return ""
+    })
+    .join("")
+}
+
 export const Description: QuartzTransformerPlugin<Partial<Options>> = (userOpts) => {
   const opts = { ...defaultOptions, ...userOpts }
   return {
@@ -29,7 +46,7 @@ export const Description: QuartzTransformerPlugin<Partial<Options>> = (userOpts)
         () => {
           return async (tree: HTMLRoot, file) => {
             let frontMatterDescription = file.data.frontmatter?.description
-            let text = escapeHTML(toString(tree))
+            let text = escapeHTML(textFromHast(tree))
 
             if (opts.replaceExternalLinks) {
               frontMatterDescription = frontMatterDescription?.replace(

@@ -1,5 +1,38 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
+import { FileTrieNode } from "./quartz/util/fileTrie"
+
+// Serialized into the client bundle via sortFn.toString(), so this must stay
+// self-contained: no outer closures, imports, or TypeScript-only syntax.
+const explorerSortFn = (a: FileTrieNode, b: FileTrieNode) => {
+  if ((!a.isFolder && !b.isFolder) || (a.isFolder && b.isFolder)) {
+    if (!a.isFolder && !b.isFolder) {
+      const rawDateA = a.data && a.data.date
+      const rawDateB = b.data && b.data.date
+      const timeA = rawDateA ? new Date(rawDateA).getTime() : NaN
+      const timeB = rawDateB ? new Date(rawDateB).getTime() : NaN
+      const aHasDate = !Number.isNaN(timeA)
+      const bHasDate = !Number.isNaN(timeB)
+
+      if (aHasDate && bHasDate && timeA !== timeB) {
+        return timeB - timeA
+      }
+      if (aHasDate && !bHasDate) {
+        return -1
+      }
+      if (!aHasDate && bHasDate) {
+        return 1
+      }
+    }
+
+    return a.displayName.localeCompare(b.displayName, "zh-Hant", {
+      numeric: true,
+      sensitivity: "base",
+    })
+  }
+
+  return a.isFolder ? -1 : 1
+}
 
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
@@ -41,18 +74,9 @@ export const defaultContentPageLayout: PageLayout = {
       ],
     }),
     Component.Explorer({
-  title: "目錄",
-  sortFn: (a, b) => {
-    const dateA = (a.data as any)?.dates?.modified ?? (a.data as any)?.dates?.created ?? new Date(0);
-    const dateB = (b.data as any)?.dates?.modified ?? (b.data as any)?.dates?.created ?? new Date(0);
-
-    if ((!a.isFolder && !b.isFolder) || (a.isFolder && b.isFolder)) {
-      return new Date(dateB).getTime() - new Date(dateA).getTime();
-    }
-
-    return a.isFolder ? -1 : 1;
-  },
-}),
+      title: "目錄",
+      sortFn: explorerSortFn,
+    }),
   ],
   right: [
     // Component.Graph(),
@@ -78,18 +102,9 @@ export const defaultListPageLayout: PageLayout = {
       ],
     }),
     Component.Explorer({
-  title: "目錄",
-  sortFn: (a, b) => {
-    const dateA = (a.data as any)?.dates?.modified ?? (a.data as any)?.dates?.created ?? new Date(0);
-    const dateB = (b.data as any)?.dates?.modified ?? (b.data as any)?.dates?.created ?? new Date(0);
-
-    if ((!a.isFolder && !b.isFolder) || (a.isFolder && b.isFolder)) {
-      return new Date(dateB).getTime() - new Date(dateA).getTime();
-    }
-
-    return a.isFolder ? -1 : 1;
-  },
-}),
+      title: "目錄",
+      sortFn: explorerSortFn,
+    }),
   ],
   right: [],
 }

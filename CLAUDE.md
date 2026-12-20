@@ -79,3 +79,8 @@ git push origin v4   # ← 注意係 v4 唔係 main
 - 所有返回主頁的連結用 `https://shirleycounpsy.github.io`
 - 色調、字款與主頁保持一致（見上方設計方向）
 - 唔加聯絡表單或預約功能
+
+
+## Skills
+
+Skills 嘅唯一正本喺 `/Users/shirley/AI Agent/01_Skills/`。需要 skill 時去嗰度搵。本 project 入面如果仲有 skill 或 command 副本，唔好當正本。

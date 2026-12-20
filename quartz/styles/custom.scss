@@ -22,6 +22,25 @@ a {
 a:hover {
   color: var(--tertiary);
 }
+
+/* 返回主站導覽 */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin: 0.85rem 0 0.4rem;
+  font-size: 0.92rem;
+}
+
+.site-nav a {
+  color: var(--darkgray);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+
+.site-nav a:hover {
+  color: var(--secondary);
+}
 /* 文章列表日期不換行 */
 .section > .meta {
   white-space: nowrap;

@@ -2,7 +2,7 @@
 
 ## 背景
 
-此 repo（`shirleycounpsy/notes`）係 Quartz 靜態網站，部署於 `https://shirleycounpsy.github.io/notes/`，係主頁（`shirleycounpsy.github.io`）的文章知識庫部分。兩個 repo 係獨立的，但設計上要協調一致。
+此 repo（`shirleycounpsy/notes`）係 Quartz 靜態網站，部署於 `https://shirleycounpsy.com/notes/`，係主頁（`https://shirleycounpsy.com`）的文章知識庫部分。兩個 repo 係獨立的，但設計上要協調一致。
 
 ## 重要檔案
 
@@ -75,8 +75,9 @@ git push origin v4   # ← 注意係 v4 唔係 main
 
 ## 與主頁的協調重點
 
-- 主頁位於 `https://shirleycounpsy.github.io`（另一個 repo）
-- 所有返回主頁的連結用 `https://shirleycounpsy.github.io`
+- 主頁位於 `https://shirleycounpsy.com`（另一個 repo）
+- 所有返回主頁的連結用 `https://shirleycounpsy.com`
+- 「關於我」連結用 `https://shirleycounpsy.com/about.html`
 - 色調、字款與主頁保持一致（見上方設計方向）
 - 唔加聯絡表單或預約功能
 

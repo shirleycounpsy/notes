@@ -7,17 +7,19 @@ export const sharedPageComponents: SharedLayout = {
   header: [],
   afterBody: [],
   footer: Component.Footer({
-  links: {
-    Instagram: "https://www.instagram.com/shirley.counsellingpsy",
-  },
-}),
+    links: {
+      主頁: "https://shirleycounpsy.com/",
+      關於我: "https://shirleycounpsy.com/about.html",
+      Instagram: "https://www.instagram.com/shirley.counsellingpsy",
+    },
+  }),
 }
 
 // components for pages that display a single page (e.g. a single note)
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
     Component.ConditionalRender({
-      component: Component.Breadcrumbs({ rootName: "首頁", rootPath: "https://shirleycounpsy.github.io" }),
+      component: Component.Breadcrumbs({ rootName: "主頁", rootPath: "https://shirleycounpsy.com/" }),
       condition: (page) => page.fileData.slug !== "index",
     }),
     Component.ArticleTitle(),
@@ -26,6 +28,7 @@ export const defaultContentPageLayout: PageLayout = {
   ],
   left: [
     Component.PageTitle(),
+    Component.SiteNav(),
     Component.MobileOnly(Component.Spacer()),
     Component.Flex({
       components: [
@@ -60,9 +63,10 @@ export const defaultContentPageLayout: PageLayout = {
 
 // components for pages that display lists of pages  (e.g. tags or folders)
 export const defaultListPageLayout: PageLayout = {
-  beforeBody: [Component.Breadcrumbs({ rootName: "首頁", rootPath: "https://shirleycounpsy.github.io" }), Component.ArticleTitle(), Component.ContentMeta()],
+  beforeBody: [Component.Breadcrumbs({ rootName: "主頁", rootPath: "https://shirleycounpsy.com/" }), Component.ArticleTitle(), Component.ContentMeta()],
   left: [
     Component.PageTitle(),
+    Component.SiteNav(),
     Component.MobileOnly(Component.Spacer()),
     Component.Flex({
       components: [

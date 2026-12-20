@@ -29,9 +29,29 @@ jobs:
       - name: Build Quartz
         run: npx quartz build
 
+      # Replaces peaceiris/actions-gh-pages@v4, which puts GITHUB_TOKEN in the
+      # remote URL; git 2.56 on current runners drops URL credentials and the
+      # push to gh-pages failed with 403 (2026-12-20). The token is sent as an
+      # HTTP header instead.
       - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./public
-          publish_branch: gh-pages
+        env:
+          DEPLOY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          AUTH="$(printf 'x-access-token:%s' "$DEPLOY_TOKEN" | base64 | tr -d '\n')"
+          g() { git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $AUTH" "$@"; }
+          SRC="$GITHUB_WORKSPACE"
+          DIR="$RUNNER_TEMP/gh-pages"
+          rm -rf "$DIR"
+          g clone --depth=1 --single-branch --branch gh-pages "https://github.com/${GITHUB_REPOSITORY}.git" "$DIR"
+          find "$DIR" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$SRC/public/." "$DIR/"
+          touch "$DIR/.nojekyll"
+          cd "$DIR"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to deploy"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "deploy: ${GITHUB_SHA}"
+          g push origin HEAD:gh-pages

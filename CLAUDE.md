@@ -37,7 +37,7 @@ quartz/
 **字款（已在 quartz.config.ts 設定）：**
 - `title`: Kaisei Decol — 網站品牌名
 - `header`: Noto Serif TC（Light 300）— 章節標題
-- `body`: Klee One — 內文
+- `body`: Iansui — 內文
 
 **語言：** 繁體中文（香港書面語），唔係廣東話口語，唔係簡體中文
 

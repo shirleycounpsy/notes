@@ -2,6 +2,13 @@
 
 // put your custom CSS here!
 
+/* Klee One 未收錄部分繁體／粵語字形。缺字改用已載入的 Noto Serif TC，避免落到系統字型。
+   html:root 提高權重，因為 Quartz 會在 custom.scss 之後再次寫入 --bodyFont。 */
+html:root {
+  --bodyFont: "Klee One", "Noto Serif TC", system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
 /* 品牌標題用明朝字款 */
 .page-title {
   font-family: 'Kaisei Decol', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif !important;

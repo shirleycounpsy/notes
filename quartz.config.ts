@@ -25,7 +25,11 @@ const config: QuartzConfig = {
       typography: {
         title: "Kaisei Decol",
         header: "Noto Serif TC",
-        body: "Klee One",
+        body: {
+          name: "Iansui",
+          weights: [400],
+          includeItalic: false,
+        },
         code: "IBM Plex Mono",
       },
       colors: {
